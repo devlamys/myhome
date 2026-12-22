@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>First Floor Walkthrough · 3D</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;user-select:none;-webkit-user-select:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.glass{background:rgba(16,18,22,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:14px}
+#hud{position:fixed;left:16px;top:16px;padding:12px 18px;min-width:210px;pointer-events:none}
+#hud small{letter-spacing:.14em;font-size:10px;opacity:.65;text-transform:uppercase}
+#rname{font-size:21px;font-weight:650;margin-top:2px}#rsub{font-size:12px;opacity:.75;margin-top:1px}
+#rdims{margin-top:8px;display:inline-block;padding:3px 10px;border-radius:99px;background:rgba(233,184,114,.9);color:#2a1c08;font-weight:650;font-size:13px}
+#mmwrap{position:fixed;right:16px;top:16px;padding:6px}#mm{display:block;width:260px;height:auto;border-radius:9px;cursor:pointer}
+#doorbtn{all:unset;position:fixed;left:50%;bottom:60px;transform:translateX(-50%);display:none;cursor:pointer;padding:10px 20px;border-radius:99px;font-size:14px;font-weight:650;background:rgba(233,184,114,.95);color:#2a1c08;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+#doorbtn:hover{background:#fff}
+#qbtn{all:unset;position:fixed;left:16px;bottom:62px;cursor:pointer;font-size:11px;padding:6px 12px;border-radius:99px;background:rgba(40,36,30,.6);color:#fff;opacity:.8}
+#qbtn:hover{opacity:1}
+#vbtn{all:unset;position:fixed;left:16px;bottom:96px;cursor:pointer;font-size:11px;padding:6px 12px;border-radius:99px;background:rgba(40,36,30,.6);color:#fff;opacity:.8}#vbtn:hover{opacity:1}
+#hint{position:fixed;left:16px;bottom:16px;font-size:11px;opacity:.7;padding:8px 12px;line-height:1.5;pointer-events:none}
+#tags{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.tag{position:absolute;left:0;top:0;display:none;pointer-events:auto;cursor:pointer;padding:4px 11px;font-size:12px;font-weight:600;border-radius:99px;background:rgba(16,18,22,.7);border:1px solid rgba(255,255,255,.4);white-space:nowrap}
+@media(max-width:700px){#mm{width:150px}#hint{display:none}#hud{padding:8px 12px;min-width:0}#rname{font-size:16px}}
+</style></head><body>
+<canvas id="c"></canvas><div id="tags"></div>
+<div id="hud" class="glass"><small id="rlevel">First Floor</small><div id="rname"></div><div id="rsub"></div><div id="rdims"></div></div>
+<div id="mmwrap" class="glass"><canvas id="mm"></canvas></div>
+<button id="qbtn">Quality: High</button><button id="vbtn">View: First person [V]</button>
+<div id="hint" class="glass">Drag to look around · Click a glowing marker to walk · Scroll to zoom · WASD walk · Shift run · Space jump · V = 1st/3rd person · X = unstuck · E = door · F/L/R/B/G = outside · 1–9, 0 rooms</div>
+<button id="doorbtn"></button>
+<script>/*BUNDLE*/</script>
+</body></html>
