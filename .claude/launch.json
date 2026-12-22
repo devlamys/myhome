@@ -4,7 +4,7 @@
     {
       "name": "walkthrough",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8765", "--directory", "/home/lamys/works/3d"],
+      "runtimeArgs": ["-m", "http.server", "8765", "--directory", "/home/lamys/works/3d/dist"],
       "port": 8765
     }
   ]
