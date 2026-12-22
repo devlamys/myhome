@@ -695,7 +695,8 @@ for (const k of Object.keys(ROOMS)) {
 }
 
 /* =====================  CAMERA CONTROL  ===================== */
-let yaw = Math.PI * 0.8, pitch = -0.05, fov = 76;
+const isPhoneView = () => innerWidth <= 700;
+let yaw = Math.PI * 0.8, pitch = -0.05, fov = isPhoneView() ? 98 : 76;
 let current = 'S';
 let tween = null;
 camera.position.set(ROOMS.S.pos[0], EYE, ROOMS.S.pos[1]);
@@ -967,6 +968,20 @@ function setView(m) { viewMode = m; vbtn.textContent = m === 'fpp' ? 'View: Firs
 vbtn.addEventListener('click', () => setView(viewMode === 'fpp' ? 'tpp' : 'fpp'));
 addEventListener('keydown', (e) => { if (e.key === 'v' || e.key === 'V') setView(viewMode === 'fpp' ? 'tpp' : 'fpp'); });
 setView('fpp');
+const fsbtn = document.getElementById('fsbtn');
+const fsEl = document.documentElement;
+const inFullscreen = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+const syncFsBtn = () => (fsbtn.textContent = inFullscreen() ? 'Exit full screen' : 'Full screen');
+fsbtn.addEventListener('click', async () => {
+  try {
+    if (inFullscreen()) await (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else { const req = fsEl.requestFullscreen || fsEl.webkitRequestFullscreen; if (req) await req.call(fsEl); }
+  } catch (_) {}
+  syncFsBtn();
+});
+document.addEventListener('fullscreenchange', syncFsBtn);
+document.addEventListener('webkitfullscreenchange', syncFsBtn);
+syncFsBtn();
 function applyView(dt) {
   tppT += ((viewMode === 'tpp' ? 1 : 0) - tppT) * Math.min(1, dt * 7);
   const mvx = eye.x - prevEye.x, mvz = eye.z - prevEye.z, sp = Math.hypot(mvx, mvz) / Math.max(dt, 1e-3); prevEye.copy(eye);
@@ -1052,7 +1067,7 @@ if (matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window) {
   const base = document.createElement('div'); base.style.cssText = css + 'left:28px;bottom:36px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.35)';
   const nub = document.createElement('div'); nub.style.cssText = 'position:absolute;left:41px;top:41px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.55);pointer-events:none'; base.appendChild(nub);
   const mk = (txt, right, bottom) => { const b = document.createElement('div'); b.textContent = txt; b.style.cssText = css + `right:${right}px;bottom:${bottom}px;width:64px;height:64px;border-radius:50%;background:rgba(40,36,30,.6);color:#fff;font:600 13px sans-serif;display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.35)`; document.body.appendChild(b); return b; };
-  document.body.appendChild(base); const jb = mk('Jump', 28, 40), rb = mk('Run', 104, 40); let jid = null;
+  document.body.appendChild(base); const jb = mk('Jump', 28, 40); let jid = null;
   const move = (e) => { const r = base.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; let dx = (e.clientX - cx) / 55, dy = (e.clientY - cy) / 55; const l = Math.hypot(dx, dy); if (l > 1) { dx /= l; dy /= l; }
     joy.x = Math.abs(dx) < 0.12 ? 0 : dx; joy.y = Math.abs(dy) < 0.12 ? 0 : -dy; joy.on = !!(joy.x || joy.y); nub.style.transform = `translate(${dx * 40}px,${dy * 40}px)`; if (joy.on && tween) tween = null; };
   base.addEventListener('pointerdown', (e) => { jid = e.pointerId; try { base.setPointerCapture(jid); } catch (_) {} SND.init(); move(e); e.preventDefault(); });
@@ -1060,8 +1075,7 @@ if (matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window) {
   const end = (e) => { if (e.pointerId !== jid) return; jid = null; joy.x = joy.y = 0; joy.on = false; nub.style.transform = ''; };
   base.addEventListener('pointerup', end); base.addEventListener('pointercancel', end);
   jb.addEventListener('pointerdown', (e) => { keys.space = true; if (tween) tween = null; e.preventDefault(); }); jb.addEventListener('pointerup', () => (keys.space = false)); jb.addEventListener('pointercancel', () => (keys.space = false));
-  rb.addEventListener('pointerdown', (e) => { joy.run = !joy.run; rb.style.background = joy.run ? 'rgba(233,184,114,.9)' : 'rgba(40,36,30,.6)'; rb.style.color = joy.run ? '#2a1c08' : '#fff'; e.preventDefault(); });
-  doorBtn.style.bottom = '150px'; document.getElementById('qbtn').style.bottom = '176px'; document.getElementById('vbtn').style.bottom = '210px'; mbtn.style.bottom = '244px';
+  doorBtn.style.bottom = '150px'; document.getElementById('qbtn').style.bottom = '176px'; document.getElementById('vbtn').style.bottom = '210px'; mbtn.style.bottom = '244px'; document.getElementById('fsbtn').style.bottom = '278px';
 }
 
 /* ================= MERGE STATIC MESHES (fewer draw calls) ================= */

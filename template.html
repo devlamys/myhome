@@ -16,15 +16,17 @@
 #qbtn{all:unset;position:fixed;left:16px;bottom:62px;cursor:pointer;font-size:11px;padding:6px 12px;border-radius:99px;background:rgba(40,36,30,.6);color:#fff;opacity:.8}
 #qbtn:hover{opacity:1}
 #vbtn{all:unset;position:fixed;left:16px;bottom:96px;cursor:pointer;font-size:11px;padding:6px 12px;border-radius:99px;background:rgba(40,36,30,.6);color:#fff;opacity:.8}#vbtn:hover{opacity:1}
+#fsbtn{all:unset;position:fixed;left:16px;bottom:164px;cursor:pointer;font-size:11px;padding:6px 12px;border-radius:99px;background:rgba(40,36,30,.6);color:#fff;opacity:.8;z-index:4}
+#fsbtn:hover{opacity:1}
 #hint{position:fixed;left:16px;bottom:16px;font-size:11px;opacity:.7;padding:8px 12px;line-height:1.5;pointer-events:none}
 #tags{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 .tag{position:absolute;left:0;top:0;display:none;pointer-events:auto;cursor:pointer;padding:4px 11px;font-size:12px;font-weight:600;border-radius:99px;background:rgba(16,18,22,.7);border:1px solid rgba(255,255,255,.4);white-space:nowrap}
-@media(max-width:700px){#mm{width:150px}#hint{display:none}#hud{padding:8px 12px;min-width:0}#rname{font-size:16px}}
+@media(max-width:700px){#mm{width:150px}#hint{display:none}#hud{padding:8px 12px;min-width:0}#rname{font-size:16px}#tags .tag{font-size:9px;padding:2px 6px;border-radius:8px}}
 </style></head><body>
 <canvas id="c"></canvas><div id="tags"></div>
 <div id="hud" class="glass"><small id="rlevel">First Floor</small><div id="rname"></div><div id="rsub"></div><div id="rdims"></div></div>
 <div id="mmwrap" class="glass"><canvas id="mm"></canvas></div>
-<button id="qbtn">Quality: High</button><button id="vbtn">View: First person [V]</button>
+<button id="qbtn">Quality: High</button><button id="vbtn">View: First person [V]</button><button id="fsbtn">Full screen</button>
 <div id="hint" class="glass">Drag to look around · Click a glowing marker to walk · Scroll to zoom · WASD walk · Shift run · Space jump · V = 1st/3rd person · X = unstuck · E = door · F/L/R/B/G = outside · 1–9, 0 rooms</div>
 <button id="doorbtn"></button>
 <script>/*BUNDLE*/</script>
