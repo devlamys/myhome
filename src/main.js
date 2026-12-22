@@ -359,13 +359,16 @@ wall(XB, ZH, XB, ZN);                                                  // hall e
 wall(XB, ZM, XB, ZF, [], { outer: 'px' });                                                  // Bedroom 3 east wall (no door to the sitout)
 wall(XA, ZM, XB, ZM, [D1(3.1, -1)]);                                   // hall → Bedroom 3 door, near the stair
 wall(XA, ZF, XB, ZF, [W3(3.2, 1.4)], { outer: 'pz' });                                  // Bedroom 3 front window
-// ---- STAIR ROOM (x 7.8–11.6, z 3.95–6.25 = 380 × 230 cm): open toward the hall, one door (left) to the sitout ----
+// ---- STAIR ROOM (x 7.8–11.6, z 3.95–6.25 = 380 × 230 cm): open toward the hall, open full-width archways to the sitout and dining (no doors) ----
 wall(XB, ZN, XC, ZN, [], { outer: 'nz' }); wall(XC, ZN, XC, ZM, [], { outer: 'px' });
-wall(XB, ZM, XC, ZM, [D1(0.5, 1, 0.8)]);
-{ // ground-level part of the stair room incl. a door west into the ground-floor dining
+// first floor: full-width opening from sitout to the stair (no door), header + floor strip + glass guard along the well
+slab(XB, ZM - T / 2, XC, ZM + T / 2, 2.85, WH, M.wall);
+floorPiece(XB, ZM - 0.075, XC + 0.08, ZM, T_FLOOR_SIT);
+rail(ST_XT, ZM - 0.05, 11.45, ZM - 0.05, 1.0, 0);
+{ // ground-level part of the stair room: full-width open archway west into the ground-floor dining (no door)
   const g0 = { y0: -3.3, h: 3.1 };
   wall(XB, ZN, XC, ZN, [], { ...g0, outer: 'nz' }); wall(XC, ZN, XC, ZM, [], { ...g0, outer: 'px' }); wall(XB, ZM, XC, ZM, [], g0);
-  wall(XB, ZN, XB, ZM, [D1(0.61, -1, 0.8)], g0);
+  slab(XB - T / 2, ZN, XB + T / 2, ZM, -0.75, -0.2, M.wall);   // wide-open stair entry (header only, like the original photo)
 }
 slab(XB, ZN, XC, ZM, -3.32, -3.3, M.gfloor);
 // columns + steel & glass rails (sitout + stair well opening)
@@ -397,6 +400,14 @@ box(5.8, WH - 0.03, ZH + 0.1, 3.6, 0.04, 0.06, M.led);                // hall co
   const hr2 = cyl((XB + 0.075 + xT) / 2, 0.9, zm, 0.03, xT - XB - 0.075, M.steel); hr2.rotation.z = Math.PI / 2;
   for (const i of [0, 3, 6, 9]) cyl(xR - i * TR, -1.65 + i * RISE + 0.45, zm, 0.022, 0.9, M.steel);
   cyl(XB + 0.1, 0.45, zm, 0.022, 0.9, M.steel);
+  // lower-flight handrail on the open side, with a steel newel post + ball finial (as in the photo)
+  const hrL = cyl((xT + xR) / 2, (-3.3 - 1.65) / 2 + 0.9, zm, 0.03, len, M.steel); hrL.rotation.z = -Math.atan2(run, 1.65);
+  cyl(xT, -3.3 + 0.58, zm, 0.045, 1.16, M.steel);
+  const nb = new THREE.Mesh(new THREE.SphereGeometry(0.065, 16, 12), M.steel); nb.position.set(xT, -3.3 + 1.2, zm); root.add(nb);
+  for (const j of [3, 6]) {
+    const floorY = -3.3 + j * RISE, railY = floorY + 0.9;
+    cyl(xT + j * TR, (floorY + railY) / 2, zm, 0.022, railY - floorY, M.steel);
+  }
   for (const [x, y, z, I] of [[9.7, 2.8, zm, 4], [10.7, -0.9, zm, 3], [9.4, -2.2, zm - 0.1, 3]]) { const l = new THREE.PointLight(0xfff0dc, I, 0, 1.5); l.position.set(x, y, z); root.add(l); }
 }
 
